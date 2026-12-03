@@ -2,8 +2,6 @@
 
 All notable changes to `libchaff` (`@tty-pt/chaff`) are documented in this file.
 
-## [Unreleased]
-
 ## [1.3.1] - 2026-12-02
 
 ### Documentation
