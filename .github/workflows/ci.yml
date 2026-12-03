@@ -1,0 +1,25 @@
+name: ci
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build:
+    uses: tty-pt/ci/.github/workflows/all-in-one.yml@main
+    with:
+      name: libchaff
+      run_tests: true
+      publish_to: "deb,apk,rpm,pacman,brew,openbsd,winget,android-lib,ios-lib"
+      deps: "libstele"
+      deps_deb: "libstele,libxxhash-dev"
+      deps_apk: "libstele,xxhash-dev"
+      deps_rpm: "libstele,xxhash-devel"
+      deps_pacman: "libstele,xxhash"
+      deps_brew: "libstele,xxhash"
+      deps_openbsd: "libstele,xxhash"
+      deps_winget: "mingw-w64-x86_64-xxhash"
+      deps_winget_tty: "libstele"
+      deps_ios: "libstele,xxhash"
+    secrets: inherit
